@@ -250,6 +250,7 @@ button, input, select { font: inherit; color: inherit; }
 .badge { font-family: var(--f-small); font-weight: 600; font-size: .7rem; line-height: 1; background: var(--copper); color: #fff; padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
 @media (min-width: 720px) {
   .prow { grid-template-columns: 1.4fr 1fr 96px 96px; padding-inline: 12px; }
+  .no-time .prow { grid-template-columns: 1fr 120px 120px; }
   .c-what .c-time { display: none; }
   .c-time--col { display: block; }
 }

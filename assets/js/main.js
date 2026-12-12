@@ -69,7 +69,7 @@
   document.getElementById('top').innerHTML =
     '<div class="sky" aria-hidden="true">' + icon('star', 's1') + icon('star', 's2') + icon('star', 's3') + icon('star', 's4') + icon('star', 's5') + '</div>' +
     '<div class="container hero__inner">' +
-      '<img class="hero__logo" src="assets/img/logo.png" width="355" height="328" alt="مُنجزة - ' + escapeHtml(H.tagline) + '">' +
+      '<img class="hero__logo" src="assets/img/logo.svg" width="340" height="307" alt="مُنجزة - ' + escapeHtml(H.tagline) + '">' +
       '<h1 class="hero__title">' + escapeHtml(H.title) + '</h1>' +
       '<p class="hero__text">' + escapeHtml(H.text) + '</p>' +
       '<div class="hero__actions">' +
@@ -116,16 +116,17 @@
 
   function researchHtml() {
     var COL = R.columns || {};
+    var hasTime = list(R.rows).some(function (r) { return r.duration; });
     return '<div class="panel__head"><h3>' + escapeHtml(R.title) + '</h3><small>' + escapeHtml(R.subtitle) + '</small></div>' +
-      '<div class="ptable" role="table" aria-label="' + escapeHtml(R.title) + '">' +
-        '<div class="prow prow--head" role="row"><span role="columnheader">' + escapeHtml(COL.words) + '</span><span class="c-time c-time--col" role="columnheader">' + escapeHtml(COL.duration) + '</span>' +
+      '<div class="ptable' + (hasTime ? '' : ' no-time') + '" role="table" aria-label="' + escapeHtml(R.title) + '">' +
+        '<div class="prow prow--head" role="row"><span role="columnheader">' + escapeHtml(COL.words) + '</span>' + (hasTime ? '<span class="c-time c-time--col" role="columnheader">' + escapeHtml(COL.duration) + '</span>' : '') +
         '<span class="c-price" role="columnheader">' + escapeHtml(COL.individual) + '<small>AED</small></span><span class="c-price" role="columnheader">' + escapeHtml(COL.group) + '<small>AED</small></span></div>' +
         list(R.rows).map(function (r) {
           var from = r.startingFrom ? '<span class="from">من</span>' : '';
           return '<div class="prow' + (r.badge ? ' is-featured' : '') + '" role="row">' +
             '<span class="c-what" role="cell"><b>' + escapeHtml(r.words) + (r.badge ? ' <span class="badge">' + escapeHtml(r.badge) + '</span>' : '') + '</b>' +
-              '<small>' + escapeHtml(r.pages) + '</small><span class="c-time">' + escapeHtml(r.duration) + '</span></span>' +
-            '<span class="c-time c-time--col" role="cell">' + escapeHtml(r.duration) + '</span>' +
+              '<small>' + escapeHtml(r.pages) + '</small>' + (hasTime ? '<span class="c-time">' + escapeHtml(r.duration) + '</span>' : '') + '</span>' +
+            (hasTime ? '<span class="c-time c-time--col" role="cell">' + escapeHtml(r.duration) + '</span>' : '') +
             '<span class="c-price ind" role="cell">' + from + fmt(r.individual) + '</span>' +
             '<span class="c-price grp" role="cell">' + from + fmt(r.group) + '</span></div>';
         }).join('') +
@@ -231,7 +232,7 @@
   var socialNames = { instagram: 'انستجرام', tiktok: 'تيك توك', snapchat: 'سناب شات', x: 'إكس', email: 'الإيميل' };
   document.getElementById('footer').innerHTML =
     '<div class="container"><div class="footer__grid">' +
-      '<div><img class="footer__logo" src="assets/img/logo-light.png" width="355" height="328" alt="مُنجزة"><p class="footer__about">' + escapeHtml(FT.about) + '</p></div>' +
+      '<div><img class="footer__logo" src="assets/img/logo-light.svg" width="340" height="307" alt="مُنجزة"><p class="footer__about">' + escapeHtml(FT.about) + '</p></div>' +
       '<div><h4>تواصل معنا</h4><ul>' +
         '<li><a class="js-wa" href="#">' + icon('whatsapp') + '<span>واتساب</span></a></li>' +
         list(CT.phones).map(function (p) {

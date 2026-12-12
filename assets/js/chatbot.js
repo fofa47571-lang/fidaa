@@ -267,7 +267,7 @@
         if (!box) return;
         var keep = val('delivery') || 0;
         var row = list(R.rows)[+val('words')] || {};
-        var opts = [esc(CALC.normalDelivery || 'عادي') + ' <em style="color:inherit;font-weight:400">(' + esc(row.duration) + ')</em>']
+        var opts = [esc(CALC.normalDelivery || 'عادي') + (row.duration ? ' <em style="color:inherit;font-weight:400">(' + esc(row.duration) + ')</em>' : '')]
           .concat(list(R.rush).map(function (x) { return esc(x.label) + ' <em>+' + x.percent + '%</em>'; }));
         box.innerHTML = seg('delivery', CALC.deliveryLabel, opts, +keep);
       }
@@ -291,7 +291,7 @@
           price = roundTo(base * (1 + (rush ? rush.percent : 0) / 100) * (1 + (lvl.percent || 0) / 100));
           if (!rush && !lvl.percent) price = base;
           from = !!row.startingFrom;
-          var when = rush ? 'تسليم ' + rush.label : (/حسب/.test(row.duration) ? 'مدة التسليم ' + row.duration : 'تسليم ' + row.duration);
+          var when = rush ? 'تسليم ' + rush.label : (row.duration && !/حسب/.test(row.duration) ? 'تسليم ' + row.duration : 'مدة التسليم حسب الاتفاق');
           msg = short + ' ' + row.words + '، ' + when + (lvl.percent ? '، مستوى ' + lvl.label : '');
         } else if (t === 'slides') {
           var it = list(SL.items)[+val('slides')] || {};
